@@ -1,0 +1,146 @@
+{
+  "episodio": 4,
+  "slug": "04_modelacion_multiindice_multiperiodo",
+  "titulo": "Escalamiento multi-índice y planeación multiperiodo",
+  "subtitulo": "Episodio 04 · Tema 2 (parte 2) con Leonid Kantorovich",
+  "invitado": "Leonid Kantorovich",
+  "descripcion_corta": "Episodio dedicado al Tema 2, parte 2: notación algebraica multi-índice y planeación multiperiodo con inventarios, junto a Leonid Kantorovich y resolución en SciPy, Pyomo con HiGHS y Google OR-Tools.",
+  "etiquetas": [
+    "modelación multi-índice",
+    "planeación multiperiodo",
+    "Leonid Kantorovich",
+    "Pyomo",
+    "Google OR-Tools",
+    "HiGHS",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho y por qué necesitamos índices y conjuntos"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Leonid Kantorovich sobre planeación industrial"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Formulación multi-índice con balance de inventario"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "De matrices en SciPy a Pyomo y Google OR-Tools"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Lectura de inventarios, humor de Kantorovich y ejercicios"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio cuatro de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy completamos el Tema dos escalando hacia modelos multi-índice y planeación multiperiodo con un premio Nobel pionero: Leonid Kantorovich."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_01",
+      "texto": "Cuando pasamos de cuatro variables a veinticuatro o a diez mil, escribir cada variable a mano en la pizarra o en una matriz gigante se vuelve imposible. Hoy veremos cómo los conjuntos e índices resuelven ese problema de escala."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_02",
+      "texto": "Y nuestro caso práctico combina dos productos durante seis meses. En el mes tres hay un pico de demanda de ciento cincuenta unidades del Producto uno y ciento diez del Producto dos, pero la capacidad de la planta en el mes tres es de apenas doscientas treinta unidades."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Kantorovich, bienvenido. En mil novecientos treinta y nueve usted formuló los primeros modelos matemáticos de planeación de producción en la industria maderera. ¿Cómo veía la relación entre capacidad, tiempo e inventario?"
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "leonid_kantorovich",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. El secreto está en no mirar cada mes por separado. Si una fábrica tiene capacidad ociosa hoy y sabe que mañana enfrentará un pico de demanda, almacenar inventario actúa como un puente en el tiempo."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_2",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Y matemáticamente ese puente aparece en la ecuación de conservación de flujo en el tiempo: lo que queda del mes anterior, más lo que fabrico este mes, menos lo que guardo al cierre, tiene que ser exactamente igual a la demanda del mes."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Exacto, Valeria. Definimos el conjunto de productos p en uno y dos, y el conjunto de meses t del uno al seis. Nuestras variables son equis sub p coma t para producción y ese sub p coma t para inventario final de cada mes, con inventario inicial y final iguales a cero."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "El Producto uno cuesta veinte dólares producirlo y dos dólares almacenarlo cada mes; el Producto dos cuesta treinta dólares producirlo y tres dólares almacenarlo. Minimizamos la suma doble sobre p y t, respetando la capacidad mensual conjunta de doscientas veinte a doscientas cuarenta unidades."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Aquí es donde brilla comparar herramientas en Python. En SciPy tuve que construir a mano una matriz de igualdad de doce por veinticuatro y otra de desigualdad de seis por veinticuatro. Funciona, pero es propenso a errores de índice."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "En cambio, en Pyomo con HiGHS y en Google OR-Tools escribimos directamente las reglas indexadas sobre los conjuntos P y T, igual que en la pizarra. Los tres solucionadores entregan exactamente el mismo costo óptimo: treinta y dos mil ochocientos dólares en total."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_08",
+      "texto": "Y miren qué elegante es la solución: el Producto uno fabrica ciento veinte unidades en el mes uno y ciento treinta en el mes dos, acumulando veinte y luego treinta unidades en inventario para cubrir el pico del mes tres. En cambio, el Producto dos mantiene inventario cero todos los meses."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_4",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_08",
+      "texto": "¿Y por qué pre-produce solo el Producto uno? Porque almacenar el Producto uno cuesta dos dólares por mes frente a tres dólares del Producto dos. El modelo elige automáticamente la alternativa más barata para mover capacidad en el tiempo."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_5",
+      "hablante": "leonid_kantorovich",
+      "lamina": "lamina_09",
+      "texto": "En mil novecientos treinta y nueve calculábamos estos planes con lápiz, papel y multiplicadores resolventes para unas cuantas máquinas. Ver veinticuatro variables acopladas resolverse al instante en tres bibliotecas distintas me deja sin palabras."
+    },
+    {
+      "id": 14,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio cuatro en Google Colab tienen el modelo completo en SciPy, Pyomo y Google OR-Tools, más dos ejercicios cortos con solución: subir el costo de inventario del Producto uno a cuatro dólares y exigir un inventario mínimo de seguridad."
+    },
+    {
+      "id": 15,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias, Profesor Kantorovich. En el Episodio cinco iniciamos el Tema tres con George Dantzig para abrir el cofre del algoritmo simplex. Hasta la próxima."
+    }
+  ]
+}

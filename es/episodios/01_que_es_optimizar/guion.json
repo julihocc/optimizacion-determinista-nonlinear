@@ -1,0 +1,196 @@
+{
+  "episodio": 1,
+  "slug": "01_que_es_optimizar",
+  "titulo": "¿Qué es optimizar de verdad? Mapa del curso y entorno de trabajo",
+  "subtitulo": "Episodio 01 · Apertura de temporada",
+  "descripcion_corta": "Presentación del curso Optimización determinista al oído, el ciclo completo de modelación matemática y un primer caso práctico resuelto con SciPy, Pyomo con HiGHS, Google OR-Tools y NetworkX.",
+  "etiquetas": [
+    "optimización determinista",
+    "programación lineal",
+    "Python",
+    "SciPy",
+    "Pyomo",
+    "HiGHS",
+    "Google OR-Tools",
+    "NetworkX",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho y planteamiento del problema"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "De Clementina al cómputo reproducible"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Formulación matemática formal en pizarra"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Implementación en Python y verificación"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Interpretación, mapa del curso y reto"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos a NonLinear Academy y al estreno de Optimización determinista al oído. Soy la Doctora Rebeca Guber, y en esta serie vamos a recorrer juntos el camino completo que va desde una pregunta en lenguaje cotidiano hasta un modelo matemático riguroso y su código reproducible en Python."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "Qué emoción arrancar este proyecto, Doctora. Yo soy Valeria; vengo con mucha curiosidad por la parte matemática y geométrica, porque a veces uno escucha la palabra optimizar como si fuera simplemente mejorar algo al tanteo, pero aquí hablamos de teoremas y garantías de optimalidad."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_01",
+      "texto": "Y yo soy Mateo. Mi enfoque es más computacional y de ciencia de datos: cada vez que Valeria y usted formalicen una ecuación en la pizarra, mi trabajo será traducirla a datos limpios, probarla en Google Colab y verificar qué tan rápido responden los solucionadores modernos."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "De hecho, traje un problema muy concreto para empezar hoy mismo. En un laboratorio abierto de ciencia de datos tenemos que decidir cuántas horas semanales contratar en la nube entre instancias de procesador estándar y instancias con acelerador gráfico."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_02",
+      "texto": "A ver si entiendo el dilema. Si el acelerador gráfico completa más tareas por hora, ¿por qué no gastamos todo el presupuesto en aceleradores? Seguro hay restricciones cruzadas que lo impiden."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Exactamente, Valeria. Optimizar de verdad significa elegir la mejor decisión posible respetando simultáneamente todas las limitaciones reales de un sistema. Cuando en los años sesenta organizábamos el cálculo científico alrededor de nuestra computadora Clementina en Buenos Aires, cada hora de máquina era un recurso escasísimo que exigía planear con precisión matemática antes de perforar una sola tarjeta."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_2",
+      "hablante": "valeria",
+      "lamina": "lamina_03",
+      "texto": "Qué perspectiva tan valiosa, Doctora. Hoy tenemos mucho más poder de cómputo en la nube, pero el principio lógico sigue siendo idéntico: si no definimos con exactitud qué decidimos, qué medimos y qué nos restringe, ningún algoritmo puede rescatarnos."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_2",
+      "hablante": "mateo",
+      "lamina": "lamina_04",
+      "texto": "Vamos con los números exactos de nuestro laboratorio. Cada hora de procesador estándar completa cincuenta tareas y cuesta dos dólares, mientras que cada hora con acelerador gráfico completa ochenta tareas y cuesta cuatro dólares. Nuestro presupuesto semanal máximo es de ciento veinte dólares."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_2",
+      "hablante": "mateo",
+      "lamina": "lamina_04",
+      "texto": "Además, tenemos un límite energético compartido de cien unidades semanales: cada hora de procesador consume tres unidades y cada hora de acelerador consume dos unidades. Por último, las colas del servicio aceptan como máximo veintiocho horas de procesador y veinticinco horas de acelerador."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Muy bien. Para pasar de ese enunciado a la pizarra, seguiremos siempre un contrato mínimo de notación en cinco partes: conjuntos e índices, parámetros conocidos, variables de decisión, función objetivo y restricciones."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "Si llamamos equis uno a las horas de procesador y equis dos a las horas de acelerador gráfico, ambas mayores o iguales que cero, queremos maximizar zeta igual a cincuenta equis uno más ochenta equis dos. Y nuestras restricciones lineales son dos equis uno más cuatro equis dos menor o igual que ciento veinte por presupuesto, y tres equis uno más dos equis dos menor o igual que cien por energía, además de las cotas de veintiocho y veinticinco."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_06",
+      "texto": "Observen la gráfica de la región factible en el plano. Cada desigualdad lineal recorta un semiplano, y su intersección forma un poliedro convexo y acotado con seis vértices. El teorema fundamental de la programación lineal garantiza que, si existe solución óptima, al menos un vértice la alcanza."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Y visualmente la recta de nivel de cincuenta equis uno más ochenta equis dos avanza hacia arriba y a la derecha hasta tocar el vértice donde se cruzan presupuesto y energía. Si resolvemos ese sistema de dos por dos, obtenemos equis uno igual a veinte y equis dos igual a veinte."
+    },
+    {
+      "id": 14,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Vamos a comprobarlo en Python dentro de Google Colab. Primero usamos SciPy con la función linprog y el método HiGHS. Recordemos que linprog minimiza por defecto, así que pasamos el vector objetivo con signo negativo: menos cincuenta y menos ochenta."
+    },
+    {
+      "id": 15,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Listo. En cuestión de milisegundos, SciPy con HiGHS devuelve equis uno igual a veinte horas de procesador, equis dos igual a veinte horas de acelerador gráfico, y un total de dos mil seiscientas tareas completadas por semana."
+    },
+    {
+      "id": 16,
+      "bloque": "bloque_4",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_08",
+      "texto": "Pero no queremos depender de una sola interfaz. En el curso combinaremos cuatro herramientas abiertas: SciPy para forma matricial, Pyomo con HiGHS para modelos algebraicos con muchos índices, Google OR-Tools para escala industrial y NetworkX cuando aparezcan grafos y redes."
+    },
+    {
+      "id": 17,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_08",
+      "texto": "Justo verifiqué el mismo modelo en Pyomo con HiGHS y en Google OR-Tools usando el solucionador GLOP. Los tres motores coinciden al cien por ciento en veinte horas, veinte horas y dos mil seiscientas tareas. Y NetworkX ya queda listo en el cuaderno para la segunda mitad de la temporada."
+    },
+    {
+      "id": 18,
+      "bloque": "bloque_5",
+      "hablante": "valeria",
+      "lamina": "lamina_09",
+      "texto": "Antes de celebrar, falta la parte más importante: interpretar las holguras. En el punto óptimo veinte coma veinte, la holgura de presupuesto es cero dólares y la holgura de energía es cero unidades. En cambio, nos sobran ocho horas en la cola de procesador y cinco horas en la cola de acelerador."
+    },
+    {
+      "id": 19,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_09",
+      "texto": "Esa lectura es oro puro para tomar decisiones. Si alguien propusiera ampliar la capacidad de las colas de servicio, no ganaríamos ni una sola tarea adicional, porque los verdaderos cuellos de botella activos son el presupuesto y la energía."
+    },
+    {
+      "id": 20,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Así funcionarán los dieciséis episodios de esta temporada: en el siguiente conversaremos con Joseph Fourier sobre la geometría de los sistemas lineales, luego exploraremos modelación con George Stigler y Leonid Kantorovich, el método simplex con George Dantzig, dualidad con John von Neumann, redes con Edsger Dijkstra, Lester Ford y Delbert Fulkerson, y programación entera con Egon Balas y Ailsa Land."
+    },
+    {
+      "id": 21,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En la descripción del video tienen el enlace al repositorio público en GitHub y al cuaderno ejecutable en Google Colab con todo el código de SciPy, Pyomo y Google OR-Tools, además de dos ejercicios cortos con solución para que practiquen cambiando el presupuesto y las cotas."
+    },
+    {
+      "id": 22,
+      "bloque": "bloque_5",
+      "hablante": "valeria",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias por acompañarnos en este primer episodio de NonLinear Academy. Nos escuchamos en el Episodio dos para adentrarnos en la geometría del plano con Joseph Fourier."
+    }
+  ]
+}

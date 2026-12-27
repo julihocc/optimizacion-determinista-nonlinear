@@ -1,0 +1,126 @@
+{
+  "episodio": 10,
+  "slug": "10_modelos_de_transporte",
+  "titulo": "El problema de transporte: esquina noroeste, Vogel y simplex de transporte",
+  "subtitulo": "Episodio 10 · Tema 7 (parte 1) con Frank Lauren Hitchcock",
+  "invitado": "Frank Lauren Hitchcock",
+  "descripcion_corta": "Episodio dedicado al Tema 7, parte 1: formulación de transporte, esquina noroeste, método de Vogel y simplex de transporte junto a Frank Lauren Hitchcock en SciPy, Pyomo y Google OR-Tools.",
+  "etiquetas": [
+    "problema de transporte",
+    "esquina noroeste",
+    "método de Vogel",
+    "Frank Hitchcock",
+    "SciPy",
+    "Pyomo",
+    "Google OR-Tools",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: mover cajas de la forma más barata posible"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Frank Lauren Hitchcock (1941)"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Esquina noroeste frente a método de Vogel"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Comparación en SciPy, Pyomo y Google OR-Tools"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Hitchcock y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio diez de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy abrimos la segunda mitad del curso con el Tema siete sobre modelos de transporte junto a Frank Lauren Hitchcock."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Nuestro caso distribuye cien cajas de insumos médicos desde tres almacenes regionales, con ofertas de treinta, cuarenta y treinta cajas, hacia cuatro clínicas con demandas de veinte, treinta, veinticinco y veinticinco."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Hitchcock, bienvenido. En mil novecientos cuarenta y uno usted publicó el artículo que dio nombre y estructura formal al problema de transporte. ¿Por qué resulta tan especial esta familia de modelos lineales?"
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "frank_hitchcock",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. Aunque se escribe como programación lineal, cada columna de su matriz solo tiene dos unos: uno en la fila del origen y otro en la fila del destino. Gracias a esa estructura tan limpia, cuando las ofertas y demandas son enteras, la solución básica óptima siempre resulta entera."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Con tres orígenes y cuatro destinos hay m más ene menos uno igual a seis variables básicas en una solución básica factible no degenerada. Antes de iterar con el simplex de transporte necesitamos una buena solución inicial."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "El método de la esquina noroeste ignora por completo los costos y solo va llenando la tabla de arriba a la izquierda hacia abajo a la derecha. Es muy rápido, pero suele entregar un costo inicial elevado."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_06",
+      "texto": "En cambio, el método de aproximación de Vogel calcula en cada fila y cada columna la penalización entre el segundo costo más bajo y el más bajo. Así protege contra decisiones caras y arranca muchísimo más cerca del óptimo."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Programamos ambas heurísticas en Python y las comparamos contra el óptimo exacto. La esquina noroeste dio novecientos veinticinco dólares. El método de Vogel dio ochocientos diez dólares: ciento quince dólares menos desde el primer intento."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_08",
+      "texto": "Al resolver el modelo completo con SciPy, Pyomo con HiGHS y Google OR-Tools, los tres confirman que el óptimo global exacto es exactamente ochocientos diez dólares: en este caso el método de Vogel acertó al óptimo a la primera."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "frank_hitchcock",
+      "lamina": "lamina_09",
+      "texto": "Me conmueve ver mi tabla de mil novecientos cuarenta y uno ejecutada en tres bibliotecas distintas, con resultados enteros automáticos y una diferencia tan clara entre mirar solo las cantidades y mirar los costos de oportunidad."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio diez en Google Colab tienen las funciones de esquina noroeste y Vogel en Python, los tres solucionadores exactos y dos ejercicios cortos con solución: bloquear una ruta y balancear un sistema con destino ficticio."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias, Profesor Hitchcock. En el Episodio once recibiremos a Harold Kuhn para estudiar el caso más simétrico del transporte: el problema de asignación y el método húngaro. Hasta pronto."
+    }
+  ]
+}

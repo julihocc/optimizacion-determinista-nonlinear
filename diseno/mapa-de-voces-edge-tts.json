@@ -1,0 +1,186 @@
+{
+  "politica_voces": {
+    "motor": "edge-tts",
+    "criterio_principal": "Acentos latinoamericanos y españoles diferenciados por personaje con glosario fonético adaptado al español, sin repetir país ni acento entre el elenco fijo y el invitado histórico de cada episodio.",
+    "acentos_elenco_fijo": {
+      "rebeca_guber": "es-AR (Argentina)",
+      "valeria": "es-PE (Perú)",
+      "mateo": "es-CO (Colombia)"
+    },
+    "acentos_invitados_historicos": "es-ES (España), es-CL (Chile), es-UY (Uruguay), es-EC (Ecuador) y es-CR (Costa Rica), evitando repetir es-AR, es-PE y es-CO.",
+    "concurrencia_maxima": 2,
+    "reintentos_por_segmento": 3
+  },
+  "elenco_fijo": {
+    "rebeca_guber": {
+      "nombre_completo": "Doctora Rebeca Guber",
+      "fechas": "1926-2020",
+      "rol": "Mentora histórica (Argentina, 1926-2020)",
+      "perfil": "Doctora en matemáticas, coautora del manual Sadosky-Guber y madre fundadora de la computación científica en América Latina con la computadora Clementina; modera a cada invitado histórico y guía la transición de la teoría a Python.",
+      "voice": "es-AR-ElenaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz",
+      "color_monokai": "#66D9EF"
+    },
+    "valeria": {
+      "nombre_completo": "Valeria",
+      "rol": "Estudiante (perfil matemático)",
+      "perfil": "Estudiante universitaria enfocada en matemáticas y geometría; cuestiona supuestos, convexidad, optimalidad, convergencia y dualidad.",
+      "voice": "es-PE-CamilaNeural",
+      "rate": "+3%",
+      "pitch": "+3Hz",
+      "color_monokai": "#FD971F"
+    },
+    "mateo": {
+      "nombre_completo": "Mateo",
+      "rol": "Estudiante (perfil computacional)",
+      "perfil": "Estudiante universitario enfocado en computación y ciencia de datos; traduce el modelo a estructuras de datos, código reproducible y pruebas en Python.",
+      "voice": "es-CO-GonzaloNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz",
+      "color_monokai": "#A6E22E"
+    }
+  },
+  "invitados_historicos": {
+    "joseph_fourier": {
+      "nombre_completo": "Joseph Fourier",
+      "fechas": "1768-1830",
+      "episodios": [2],
+      "voice": "es-ES-AlvaroNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "george_stigler": {
+      "nombre_completo": "George Stigler",
+      "fechas": "1911-1991",
+      "episodios": [3],
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "leonid_kantorovich": {
+      "nombre_completo": "Leonid Kantorovich",
+      "fechas": "1912-1986",
+      "episodios": [4],
+      "voice": "es-UY-MateoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "george_dantzig": {
+      "nombre_completo": "George Dantzig",
+      "fechas": "1914-2005",
+      "episodios": [5, 6],
+      "voice": "es-ES-AlvaroNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "abraham_charnes": {
+      "nombre_completo": "Abraham Charnes",
+      "fechas": "1917-1992",
+      "episodios": [7],
+      "voice": "es-EC-LuisNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "tjalling_koopmans": {
+      "nombre_completo": "Tjalling Koopmans",
+      "fechas": "1910-1985",
+      "episodios": [8],
+      "voice": "es-CR-JuanNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "john_von_neumann": {
+      "nombre_completo": "John von Neumann",
+      "fechas": "1903-1957",
+      "episodios": [9],
+      "voice": "es-ES-AlvaroNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "frank_hitchcock": {
+      "nombre_completo": "Frank Lauren Hitchcock",
+      "fechas": "1875-1957",
+      "episodios": [10],
+      "voice": "es-UY-MateoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "harold_kuhn": {
+      "nombre_completo": "Harold Kuhn",
+      "fechas": "1925-2014",
+      "episodios": [11],
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "edsger_dijkstra": {
+      "nombre_completo": "Edsger Dijkstra",
+      "fechas": "1930-2002",
+      "episodios": [12],
+      "voice": "es-EC-LuisNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "lester_ford": {
+      "nombre_completo": "Lester Ford",
+      "fechas": "1927-2017",
+      "episodios": [13],
+      "voice": "es-CL-LorenzoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "delbert_fulkerson": {
+      "nombre_completo": "Delbert Fulkerson",
+      "fechas": "1924-1976",
+      "episodios": [13],
+      "voice": "es-EC-LuisNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "egon_balas": {
+      "nombre_completo": "Egon Balas",
+      "fechas": "1922-2019",
+      "episodios": [14],
+      "voice": "es-UY-MateoNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#AE81FF"
+    },
+    "ailsa_land": {
+      "nombre_completo": "Ailsa Land",
+      "fechas": "1927-2021",
+      "episodios": [15],
+      "voice": "es-ES-ElviraNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "color_monokai": "#F92672"
+    }
+  },
+  "glosario_fonetico_base": {
+    "NonLinear Academy": "Non Línear Acádemi",
+    "Google OR-Tools": "Gúgol Or Tuls",
+    "Google Colab": "Gúgol Cólab",
+    "NetworkX": "Nétuork Eks",
+    "Matplotlib": "Matplotlíb",
+    "OR-Tools": "Or Tuls",
+    "Python": "Páiton",
+    "SciPy": "Sáipai",
+    "NumPy": "Námpai",
+    "Pyomo": "Paiómo",
+    "HiGHS": "Jáigs",
+    "Simplex": "Símplex"
+  }
+}

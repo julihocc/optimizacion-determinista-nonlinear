@@ -1,0 +1,126 @@
+{
+  "episodio": 13,
+  "slug": "13_flujo_maximo_y_costo_minimo",
+  "titulo": "Flujo máximo, flujo de costo mínimo y simplex para redes",
+  "subtitulo": "Episodio 13 · Tema 8 (parte 2) con Lester Ford y Delbert Fulkerson",
+  "invitado": "Lester Ford y Delbert Fulkerson",
+  "descripcion_corta": "Episodio dedicado al Tema 8, parte 2: teorema de flujo máximo y corte mínimo, flujo de costo mínimo y método simplex para redes junto a Lester Ford y Delbert Fulkerson en NetworkX, Google OR-Tools y Pyomo.",
+  "etiquetas": [
+    "flujo máximo",
+    "corte mínimo",
+    "flujo de costo mínimo",
+    "Ford y Fulkerson",
+    "NetworkX",
+    "Google OR-Tools",
+    "Pyomo",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cuánta agua cabe en una red y cuánto cuesta moverla"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Lester Ford y Delbert Fulkerson"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Flujo máximo y corte mínimo en la red de seis nodos"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Flujo de costo mínimo y simplex para redes en Python"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio trece de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy recibimos una doble visita histórica para cerrar el Tema ocho: Lester Ford y Delbert Fulkerson."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Hoy estudiamos una red de distribución de agua de seis nodos con capacidades y costos por tubería. Primero preguntamos cuántas unidades máximas llegan del nodo cero al nodo cinco; después, cuánto cuesta enviar dieciocho unidades al menor costo."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesores Ford y Fulkerson, bienvenidos. Su teorema de flujo máximo y corte mínimo de mil novecientos cincuenta y seis es una de las joyas de la optimización combinatoria. ¿Cómo se lo explican a alguien que lo escucha por primera vez?"
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "lester_ford",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. Mientras exista un camino aumentante con capacidad libre desde la fuente hasta el sumidero, todavía podemos empujar más flujo. Cuando no queda ninguno, las aristas saturadas separan la red en un corte cuya capacidad coincide con el flujo máximo."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "delbert_fulkerson",
+      "lamina": "lamina_04",
+      "texto": "Es una manifestación hermosa de la dualidad fuerte que vieron con John von Neumann: el flujo máximo que pasa por la red es exactamente igual a la capacidad del cuello de botella más estrecho que la divide en dos."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_05",
+      "texto": "Lo probamos en NetworkX y en Google OR-Tools con Simple Max Flow. Ambos coinciden en que el flujo máximo es exactamente veintitrés unidades, y el corte mínimo separa los nodos cero, uno, dos y cuatro de los nodos tres y cinco, sumando también veintitrés."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Ahora subimos un escalón al flujo de costo mínimo y al simplex para redes. Cada base del problema de transporte o de flujo en redes corresponde geométricamente a un árbol generador, lo cual evita invertir matrices grandes y acelera el pivoteo."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Ejecutamos network simplex en NetworkX, Simple Min Cost Flow en Google OR-Tools y el modelo declarativo en Pyomo con HiGHS para enviar dieciocho unidades. Los tres devuelven exactamente el mismo costo mínimo: ciento sesenta."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_5",
+      "hablante": "lester_ford",
+      "lamina": "lamina_08",
+      "texto": "Qué satisfacción ver nuestras ideas sobre caminos aumentantes y cortes mínimos integradas en herramientas abiertas capaces de resolver redes de millones de nodos."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "delbert_fulkerson",
+      "lamina": "lamina_08",
+      "texto": "Y recuerden: detectar el corte mínimo le dice al ingeniero exactamente qué tubería ampliar para incrementar la capacidad de toda la ciudad."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "En el cuaderno del Episodio trece en Google Colab tienen los ejemplos en NetworkX, Google OR-Tools y Pyomo, más dos ejercicios cortos con solución."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias a ambos. En el Episodio catorce abrimos el último tema del curso, programación entera, junto a Egon Balas. Hasta la próxima."
+    }
+  ]
+}

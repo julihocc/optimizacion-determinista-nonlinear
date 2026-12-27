@@ -1,0 +1,132 @@
+{
+  "episodio": 7,
+  "slug": "07_soluciones_iniciales_infactibilidad",
+  "titulo": "Soluciones iniciales e infactibilidad: M-Grande y dos fases",
+  "subtitulo": "Episodio 07 · Tema 4 con Abraham Charnes",
+  "invitado": "Abraham Charnes",
+  "descripcion_corta": "Episodio dedicado al Tema 4: método de la M-Grande, método de dos fases y diagnóstico de problemas infactibles junto a Abraham Charnes, con implementación en SciPy y Pyomo.",
+  "etiquetas": [
+    "M-Grande",
+    "método de dos fases",
+    "infactibilidad",
+    "Abraham Charnes",
+    "SciPy",
+    "Pyomo",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cuando el origen no es una solución factible"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Abraham Charnes sobre variables artificiales"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Método de la M-Grande y método de dos fases"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Diagnóstico y reparación de infactibilidad en Python"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Charnes y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio siete de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy abordamos el Tema cuatro sobre soluciones iniciales e infactibilidad junto a un pionero de la programación lineal y la programación por metas: Abraham Charnes."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "En el episodio del simplex arrancábamos fácilmente en el origen porque todas las restricciones eran de tipo menor o igual que. Pero apenas aparece una restricción de mayor o igual que o de igualdad, el origen deja de ser factible."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Y todavía más delicado: ¿qué pasa cuando la región factible está vacía? En nuestro ejemplo de turnos necesitamos al menos doce turnos diarios, pero solo disponemos de cinco diurnos y cinco nocturnos."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Charnes, bienvenido. Usted trabajó intensamente en degeneración, penalizaciones y programación por metas. ¿Cómo se le ocurrió introducir variables artificiales para medir qué tan lejos estamos de cumplir un conjunto de restricciones?"
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "abraham_charnes",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. La idea es extraordinariamente pragmática: si no tenemos un punto inicial factible, inventamos una variable de ayuda artificial llamada erre y le cobramos una penalización tan alta que el algoritmo haga todo lo posible por llevarla a cero."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Ahí nacen los dos enfoques clásicos del Tema cuatro. En el método de la M-Grande sumamos eme por erre al objetivo original en una sola corrida, aunque elegir una eme demasiado grande puede provocar errores numéricos de redondeo en la computadora."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Por eso en software moderno se prefiere el método de dos fases. En la Fase uno olvidamos el costo original y minimizamos exclusivamente la suma de variables artificiales. Si el óptimo vale cero, hallamos un vértice factible para la Fase dos; si es estrictamente positivo, demostramos que el problema es infactible."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "En Python con SciPy y HiGHS nuestro modelo de turnos devuelve success igual a False y status igual a dos: problema infactible. Pero un ingeniero no se queda solo con el mensaje de error: agrega la variable artificial erre y ejecuta la Fase uno."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Al minimizar erre en SciPy y confirmar en Pyomo, el solucionador ubica el punto cinco coma cinco y cuantifica el déficit mínimo exacto: erre igual a dos turnos faltantes. Con el método de la M-Grande usando eme igual a mil, el objetivo penalizado sube a dos mil quince, delatando la infactibilidad."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_08",
+      "texto": "Y una vez que sabemos que faltan dos turnos, al ampliar la disponibilidad diurna de cinco a siete el modelo vuelve a ser factible, con solución óptima siete turnos diurnos, cinco nocturnos y costo total de diecisiete."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "abraham_charnes",
+      "lamina": "lamina_09",
+      "texto": "Me alegra ver cómo la idea de las variables de desviación sigue ayudando a diagnosticar metas imposibles. En vez de decir simplemente no se puede, la matemática responde con exactitud: faltan dos turnos."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio siete en Google Colab pueden probar la Fase uno, el método de la M-Grande y dos ejercicios cortos con solución, incluyendo el efecto de elegir una penalización eme demasiado pequeña."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias, Profesor Charnes. En el Episodio ocho recibiremos a Tjalling Koopmans para abrir el Tema cinco sobre análisis de sensibilidad y precios sombra. Hasta la próxima."
+    }
+  ]
+}

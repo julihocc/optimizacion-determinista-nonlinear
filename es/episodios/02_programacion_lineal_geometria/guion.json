@@ -1,0 +1,189 @@
+{
+  "episodio": 2,
+  "slug": "02_programacion_lineal_geometria",
+  "titulo": "El problema de programación lineal y su geometría en el plano",
+  "subtitulo": "Episodio 02 · Tema 1 con Joseph Fourier",
+  "invitado": "Joseph Fourier",
+  "descripcion_corta": "Episodio dedicado al Tema 1: estructura del problema lineal, variables de decisión, restricciones, función objetivo y solución gráfica en dos variables, con Joseph Fourier como invitado histórico y resolución en Python con SciPy y Pyomo.",
+  "etiquetas": [
+    "programación lineal",
+    "solución gráfica",
+    "Joseph Fourier",
+    "desigualdades lineales",
+    "SciPy",
+    "Pyomo",
+    "HiGHS",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho y planteamiento del despacho renovable"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Joseph Fourier sobre desigualdades lineales"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Estructura, formulación y solución gráfica en el plano"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Implementación en Python con SciPy y Pyomo"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Interpretación, reacción de Fourier y ejercicios"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio dos de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy nos acompaña un invitado histórico extraordinario: Joseph Fourier, para estudiar la estructura del problema de programación lineal y su geometría en el plano."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "Qué honor conversar con Joseph Fourier. Muchos lo asociamos de inmediato con sus series y la ecuación del calor, Doctora, pero hoy veremos cómo sus trabajos sobre sistemas de desigualdades lineales anticiparon la geometría de los poliedros."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Para aterrizar la teoría, traje un caso de despacho eléctrico diario en una microrred regional. Debemos decidir cuántos megavatios-hora generar con energía solar, equis uno, y cuántos con energía eólica, equis dos, minimizando el costo total del día."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Cada megavatio-hora solar cuesta cuarenta dólares y cada megavatio-hora eólico cuesta sesenta dólares. Debemos cubrir al menos cien megavatios-hora en el día, cumplir un respaldo nocturno donde equis uno más tres equis dos sea mayor o igual que ciento ochenta, y respetar capacidades máximas de ochenta solares y setenta eólicos."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Fourier, bienvenido a nuestra mesa. En la década de mil ochocientos veinte usted analizó sistemas de desigualdades lineales mucho antes de que existieran las computadoras. ¿Qué veía en su mente al enfrentarse a restricciones de mayor o igual y menor o igual?"
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_2",
+      "hablante": "joseph_fourier",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias por la invitación, Doctora Guber. Yo no pensaba en tablas de números aislados, sino en geometría pura: cada desigualdad divide el espacio en dos mitades mediante una recta o un plano, y la región donde todas se cumplen al mismo tiempo es una figura convexa delimitada por caras y vértices."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_2",
+      "hablante": "valeria",
+      "lamina": "lamina_03",
+      "texto": "Y ese enfoque geométrico conecta directo con la estructura del problema lineal, ¿verdad? Necesitamos que tanto la función objetivo como cada restricción respeten proporcionalidad, aditividad y divisibilidad continua."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_2",
+      "hablante": "joseph_fourier",
+      "lamina": "lamina_04",
+      "texto": "Exacto, Valeria. Si la respuesta de un sistema es proporcional a la escala y las contribuciones se suman sin curvaturas ni saltos discretos, entonces el conjunto factible es un poliedro convexo y nuestra función objetivo avanza como una familia de rectas paralelas."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Pasemos ahora a la pizarra con nuestro contrato mínimo de notación. Tenemos dos variables de decisión continuas y no negativas: equis uno para megavatios-hora solares y equis dos para megavatios-hora eólicos. Nuestro objetivo es minimizar zeta igual a cuarenta equis uno más sesenta equis dos."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "Y las restricciones quedan escritas con toda claridad: equis uno más equis dos mayor o igual que cien por demanda mínima, equis uno más tres equis dos mayor o igual que ciento ochenta por respaldo nocturno, equis uno menor o igual que ochenta y equis dos menor o igual que setenta."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Cuando dibujamos esos cuatro semiplanos en el plano cartesiano, aparece un poliedro factible acotado con exactamente cuatro vértices: sesenta coma cuarenta; ochenta coma cien tercios; ochenta coma setenta; y treinta coma setenta."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_06",
+      "texto": "Ahora deslizamos la recta de nivel de cuarenta equis uno más sesenta equis dos hacia abajo y hacia la izquierda, buscando el menor costo posible sin salir del poliedro. El último punto que toca antes de abandonar la región factible es el vértice sesenta coma cuarenta."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_07",
+      "texto": "Si evaluamos el costo en los cuatro vértices para confirmar: en sesenta coma cuarenta obtenemos cuatro mil ochocientos dólares; en ochenta coma cien tercios sube a cinco mil doscientos; en treinta coma setenta da cinco mil cuatrocientos; y en ochenta coma setenta llega a siete mil cuatrocientos."
+    },
+    {
+      "id": 14,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_08",
+      "texto": "Vamos a verificar esa solución gráfica en Python. Al usar SciPy con linprog y el método HiGHS, hay un detalle técnico clave: linprog espera desigualdades de tipo menor o igual que en la matriz A sub ub."
+    },
+    {
+      "id": 15,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_08",
+      "texto": "Como nuestras restricciones de demanda y respaldo son de tipo mayor o igual que, multiplicamos ambos lados por menos uno. Así equis uno más equis dos mayor o igual que cien se escribe menos equis uno menos equis dos menor o igual que menos cien."
+    },
+    {
+      "id": 16,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "Ejecutamos SciPy y también Pyomo con HiGHS, donde sí podemos escribir directamente mayor o igual que de forma declarativa. Ambos solucionadores entregan el resultado idéntico: equis uno igual a sesenta megavatios-hora solares, equis dos igual a cuarenta megavatios-hora eólicos y un costo mínimo de cuatro mil ochocientos dólares diarios."
+    },
+    {
+      "id": 17,
+      "bloque": "bloque_4",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_09",
+      "texto": "Revisemos los excedentes y holguras en esa solución óptima: tanto la demanda mínima como el respaldo nocturno quedan exactamente en cero de excedente, mientras que nos sobran veinte megavatios-hora de capacidad solar y treinta megavatios-hora de capacidad eólica."
+    },
+    {
+      "id": 18,
+      "bloque": "bloque_5",
+      "hablante": "joseph_fourier",
+      "lamina": "lamina_10",
+      "texto": "Qué maravilla presenciar esto. En mi época, proyectar desigualdades para eliminar variables a mano exigía páginas enteras de álgebra paciente, y ustedes en Python verifican los vértices y el costo mínimo en un parpadeo."
+    },
+    {
+      "id": 19,
+      "bloque": "bloque_5",
+      "hablante": "valeria",
+      "lamina": "lamina_10",
+      "texto": "Y aunque el software haga el cálculo rápido, la intuición geométrica de sus semiplanos sigue siendo indispensable para entender por qué un cambio en el costo puede mover la solución de un vértice a otro."
+    },
+    {
+      "id": 20,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "Justamente eso explorarán en el cuaderno del Episodio dos en Google Colab: les dejamos dos ejercicios cortos con solución para probar qué pasa si sube el costo eólico a noventa dólares o si la demanda mínima sube a ciento treinta megavatios-hora."
+    },
+    {
+      "id": 21,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias, Profesor Fourier. En el Episodio tres recibiremos a George Stigler para estudiar los siete pasos de modelación matemática y los problemas clásicos de dieta y mezcla. Hasta la próxima."
+    }
+  ]
+}

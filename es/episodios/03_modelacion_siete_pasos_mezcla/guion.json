@@ -1,0 +1,175 @@
+{
+  "episodio": 3,
+  "slug": "03_modelacion_siete_pasos_mezcla",
+  "titulo": "Los siete pasos para modelar y los clásicos de mezcla y producción",
+  "subtitulo": "Episodio 03 · Tema 2 (parte 1) con George Stigler",
+  "invitado": "George Stigler",
+  "descripcion_corta": "Episodio dedicado al Tema 2, parte 1: los siete pasos para construir modelos de programación lineal y los ejemplos clásicos de dieta nutritiva y mezcla industrial, con George Stigler como invitado histórico y resolución en Python.",
+  "etiquetas": [
+    "modelación lineal",
+    "problema de la dieta",
+    "problema de mezcla",
+    "George Stigler",
+    "SciPy",
+    "Pyomo",
+    "HiGHS",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho y el arte de traducir un problema real"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con George Stigler sobre la dieta de 1945"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Los siete pasos de modelación matemática"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Dieta y mezcla industrial en Python con SciPy y Pyomo"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Validación de supuestos, humor de Stigler y ejercicios"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio tres de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy comenzamos el Tema dos dedicado a la modelación de problemas lineales junto a un invitado histórico inolvidable: el economista y premio Nobel George Stigler."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "En el episodio anterior vimos cómo resolver gráficamente un modelo de dos variables, Doctora. Pero en el mundo real nadie nos entrega ya escritas las matrices A y b; el verdadero desafío es construir el modelo desde un enunciado abierto."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Por eso hoy traemos dos problemas clásicos de la literatura: primero, una dieta nutritiva de costo mínimo con cuatro alimentos y tres nutrientes, y después una mezcla industrial de cien kilogramos con tres materias primas sujetas a pureza mínima y humedad máxima."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Stigler, bienvenido. En mil novecientos cuarenta y cinco usted publicó el célebre problema de la dieta: setenta y siete alimentos y nueve requerimientos nutricionales, resuelto a mano antes de que existiera el algoritmo simplex. ¿Cómo logró acercarse tanto al óptimo?"
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "george_stigler",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. Fue un ejercicio enorme de paciencia y criterio económico: descarté alimentos dominados y busqué combinaciones baratas que cubrieran calorías, proteínas y vitaminas. Llegué a treinta y nueve dólares con noventa y tres centavos al año."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_2",
+      "hablante": "valeria",
+      "lamina": "lamina_03",
+      "texto": "Y años después, cuando George Dantzig resolvió exactamente ese mismo modelo con el método simplex, el óptimo resultó ser treinta y nueve dólares con sesenta y nueve centavos: usted estuvo a apenas veinticuatro centavos de la perfección matemática."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_2",
+      "hablante": "george_stigler",
+      "lamina": "lamina_04",
+      "texto": "Así es, Valeria. Aunque confieso que el menú óptimo original incluía cientos de gramos diarios de harina de trigo, repollo y espinacas. Matemáticamente era factible y barato, pero nadie querría sentarse a comerlo todo el año."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Ese ejemplo demuestra por qué necesitamos una metodología disciplinada. En este curso aplicamos siete pasos para construir modelos: primero comprender el problema; segundo definir las variables de decisión; tercero formular la función objetivo; y cuarto redactar todas las restricciones."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "Y los pasos cinco, seis y siete cierran el ciclo: quinto, validar unidades dimensionales y cotas de realismo; sexto, resolver en software; y séptimo, interpretar los resultados y revisar si faltó algún supuesto en la formulación."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Apliquemos los pasos a nuestra dieta de cuatro alimentos: avena a cuarenta centavos, lentejas a cincuenta y cinco centavos, espinacas a cuarenta y cinco centavos y queso fresco a noventa centavos por porción. Necesitamos al menos cincuenta gramos de proteína, treinta gramos de fibra y diez centenas de miligramos de calcio."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Definimos equis uno, equis dos, equis tres y equis cuatro mayores o iguales que cero como las porciones diarias, y minimizamos la suma ponderada de costos. Si no ponemos cotas superiores de variedad, el solucionador podría concentrar casi todo en un solo alimento barato."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Vamos a comprobarlo en Python con SciPy y el motor HiGHS. Primero lo corremos sin cotas superiores: el costo mínimo es cinco punto cero cuatro seis siete dólares al día, pero nos receta seis punto cincuenta y nueve porciones de espinacas diarias."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Ahora aplicamos el paso cinco agregando una cota máxima de seis porciones por alimento. Al volver a resolver en SciPy y verificar en Pyomo, el costo sube apenas a cinco punto cero cinco tres cinco dólares diarios, con dos punto veinticinco porciones de lentejas, seis de espinacas y uno punto veinticuatro de queso fresco."
+    },
+    {
+      "id": 14,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_08",
+      "texto": "Y en esa solución con cotas, los excedentes son muy claros: la fibra queda exactamente en treinta gramos y el calcio exactamente en diez centenas de miligramos, ambos con excedente cero, mientras que la proteína supera el mínimo por uno punto ochenta y nueve gramos."
+    },
+    {
+      "id": 15,
+      "bloque": "bloque_4",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_09",
+      "texto": "Veamos ahora el segundo clásico del episodio: el problema de mezcla industrial. Queremos producir cien kilogramos exactos combinando tres insumos con costos de doce, ocho y cinco dólares por kilogramo, exigiendo al menos ochenta y cinco por ciento de pureza y como máximo cinco por ciento de humedad."
+    },
+    {
+      "id": 16,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "Aquí usamos tanto la matriz de desigualdades A sub ub como la matriz de igualdad A sub eq en SciPy para fijar la suma en cien kilogramos. HiGHS entrega la mezcla óptima en un instante: treinta y tres punto treinta y tres kilogramos del primer insumo y sesenta y seis punto sesenta y siete del segundo, con costo total de novecientos treinta y tres punto treinta y tres dólares."
+    },
+    {
+      "id": 17,
+      "bloque": "bloque_5",
+      "hablante": "george_stigler",
+      "lamina": "lamina_10",
+      "texto": "Es fascinante ver cómo una simple cota superior convierte una curiosidad matemática en un menú razonable, y cómo el mismo esquema sirve para mezclar materias primas industriales en milisegundos en lugar de semanas de cálculo manual."
+    },
+    {
+      "id": 18,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio tres en Google Colab encontrarán ambos modelos en SciPy y Pyomo, junto con dos ejercicios cortos con solución: bajar la cota de variedad a cuatro porciones diarias y subir la pureza mínima de la mezcla al noventa por ciento."
+    },
+    {
+      "id": 19,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias, Profesor Stigler. En el Episodio cuatro recibiremos a Leonid Kantorovich para dar el salto hacia modelos multi-índice y planeación multiperiodo. Hasta pronto."
+    }
+  ]
+}

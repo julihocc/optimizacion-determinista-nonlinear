@@ -1,0 +1,132 @@
+{
+  "episodio": 5,
+  "slug": "05_metodo_simplex_mecanica",
+  "titulo": "El método simplex por dentro: bases, pivoteo y optimalidad",
+  "subtitulo": "Episodio 05 · Tema 3 (parte 1) con George Dantzig",
+  "invitado": "George Dantzig",
+  "descripcion_corta": "Episodio dedicado al Tema 3, parte 1: forma estándar, tablero simplex, variables básicas y no básicas, criterio de optimalidad y pivoteo paso a paso junto a George Dantzig.",
+  "etiquetas": [
+    "método simplex",
+    "George Dantzig",
+    "tablero simplex",
+    "variables básicas",
+    "SciPy",
+    "NumPy",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho y por qué no basta dibujar en dos dimensiones"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con George Dantzig sobre el origen del simplex"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Forma estándar, bases y criterio de entrada y salida"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Traza en NumPy y verificación con SciPy"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre con Dantzig y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio cinco de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy recibimos al padre de la programación lineal, George Dantzig, para abrir el Tema tres y ver cómo funciona por dentro el método simplex."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "Hasta ahora dibujamos poliedros en el plano, Doctora. Pero en cuanto tenemos cincuenta o mil variables ya no podemos graficar, ni tampoco enumerar todos los vértices porque crecen de manera exponencial."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Para seguir la mecánica exacta sin perdernos, usaremos un caso pequeño de dos talleres: maximizar treinta equis uno más cuarenta equis dos, sujeto a dos equis uno más equis dos menor o igual que ochenta, y equis uno más dos equis dos menor o igual que cien."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Dantzig, bienvenido. En mil novecientos cuarenta y siete usted ideó el algoritmo simplex cuando trabajaba en problemas logísticos a gran escala. ¿Cuál fue la intuición geométrica que lo llevó al éxito?"
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "george_dantzig",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. La idea central es caminar por las aristas del poliedro sin retroceder nunca: empezamos en un vértice factible conocido y en cada paso saltamos a un vértice vecino que mejore estrictamente la función objetivo, hasta que ninguna arista ofrezca mejora."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Para convertir esa caminata geométrica en álgebra lineal, primero llevamos el modelo a su forma estándar agregando variables de holgura ese uno y ese dos mayores o iguales que cero. Así tenemos cuatro variables y dos ecuaciones."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Cada vértice corresponde a elegir dos variables básicas asociadas a una matriz invertible B y fijar en cero las dos variables no básicas. En el tablero inicial arrancamos en el origen: equis uno y equis dos valen cero, mientras las holguras valen ochenta y cien."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Luego revisamos el criterio de optimalidad en el renglón objetivo: tenemos menos treinta para equis uno y menos cuarenta para equis dos. El más negativo es menos cuarenta, así que entra equis dos. Para saber quién sale, tomamos la prueba del cociente mínimo: ochenta entre uno da ochenta, y cien entre dos da cincuenta; sale ese dos."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Programamos exactamente ese pivoteo en NumPy y vemos la traza en vivo: en la iteración uno saltamos al vértice cero coma cincuenta con zeta igual a dos mil. Todavía queda un coeficiente negativo para equis uno, así que entra equis uno y sale ese uno con cociente mínimo de veinte."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_08",
+      "texto": "En la iteración dos llegamos a equis uno igual a veinte, equis dos igual a cuarenta y zeta igual a dos mil doscientos. Todos los coeficientes del renglón objetivo ya son mayores o iguales que cero: el criterio de optimalidad se cumple y SciPy con HiGHS confirma exactamente el mismo punto."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "george_dantzig",
+      "lamina": "lamina_09",
+      "texto": "Dos pivotes limpios y directos al óptimo. Lo hermoso es que exactamente la misma álgebra de bases y pivotes sigue operando dentro de los solucionadores modernos sobre miles de restricciones."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio cinco en Google Colab tienen el algoritmo simplex completo en NumPy y dos ejercicios con solución para cambiar los coeficientes objetivo y agregar una restricción adicional."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias, Profesor Dantzig. Quédese con nosotros porque en el Episodio seis veremos qué ocurre cuando el simplex encuentra múltiples óptimos o regiones no acotadas. Hasta pronto."
+    }
+  ]
+}

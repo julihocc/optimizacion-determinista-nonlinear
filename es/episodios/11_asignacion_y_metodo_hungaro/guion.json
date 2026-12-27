@@ -1,0 +1,119 @@
+{
+  "episodio": 11,
+  "slug": "11_asignacion_y_metodo_hungaro",
+  "titulo": "El problema de asignación, método húngaro y unimodularidad total",
+  "subtitulo": "Episodio 11 · Tema 7 (parte 2) con Harold Kuhn",
+  "invitado": "Harold Kuhn",
+  "descripcion_corta": "Episodio dedicado al Tema 7, parte 2: el problema de asignación, el método húngaro y la propiedad de unimodularidad total junto a Harold Kuhn en SciPy, Pyomo y Google OR-Tools.",
+  "etiquetas": [
+    "problema de asignación",
+    "método húngaro",
+    "unimodularidad total",
+    "Harold Kuhn",
+    "SciPy",
+    "Pyomo",
+    "Google OR-Tools",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: emparejar uno a uno con mínimo costo"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Harold Kuhn sobre el método húngaro (1955)"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Unimodularidad total: por qué la relajación da ceros y unos"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Implementación en SciPy, Pyomo y Google OR-Tools"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Kuhn y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio once de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy completamos el Tema siete con el problema de asignación y el método húngaro junto a Harold Kuhn."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Hoy tenemos cuatro brigadas de mantenimiento urbano y cuatro zonas de atención. Cada brigada debe atender exactamente una zona y cada zona recibe exactamente una brigada, buscando minimizar el tiempo total de respuesta."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Kuhn, bienvenido. En mil novecientos cincuenta y cinco usted bautizó el método húngaro en homenaje a los trabajos previos de Dénes Kőnig y Jenő Egerváry. ¿Por qué un algoritmo polinomial tan sencillo supera la explosión factorial?"
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "harold_kuhn",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. Con apenas veinte tareas existirían más de dos trillones de permutaciones posibles. Restar el mínimo de cada fila y cada columna no cambia la asignación óptima, y nos guía directamente hacia una combinación de ceros independientes en tiempo cúbico."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Y desde la geometría ocurre algo maravilloso llamado unimodularidad total: todo determinante de cualquier submatriz cuadrada de las restricciones vale cero, uno o menos uno. Gracias al teorema de Birkhoff y von Neumann, los vértices del politopo de matrices doblemente estocásticas son exactamente las matrices de permutación con ceros y unos."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Dicho en otras palabras: aunque relajemos las variables binarias a números continuos entre cero y uno, el solucionador lineal aterriza automáticamente en una asignación entera perfecta sin necesidad de ramificación y acotamiento."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Lo comprobamos en Python. Primero ejecutamos linear sum assignment en SciPy, que implementa una variante moderna del método húngaro. El resultado asigna Brigada cero a Zona uno con dos minutos, Brigada uno a Zona cero con seis, Brigada dos a Zona dos con uno y Brigada tres a Zona tres con cuatro: tiempo total de trece minutos."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Después resolvimos la relajación lineal continua en SciPy, Pyomo con HiGHS y Google OR-Tools sin declarar ninguna variable entera. Las tres matrices devueltas tienen únicamente ceros y unos exactos, confirmando el mismo mínimo de trece minutos."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_5",
+      "hablante": "harold_kuhn",
+      "lamina": "lamina_08",
+      "texto": "Ver a los estudiantes descubrir en vivo que la teoría de grafos bipartitos y la programación lineal convergen en el mismo trece es el tipo de belleza matemática que uno jamás olvida."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "En el cuaderno del Episodio once en Google Colab pueden probar el método húngaro y la relajación continua, más dos ejercicios cortos con solución: maximizar beneficios y bloquear una asignación específica."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias, Profesor Kuhn. En el Episodio doce abrimos el Tema ocho sobre redes y camino más corto junto a Edsger Dijkstra. Hasta la próxima."
+    }
+  ]
+}

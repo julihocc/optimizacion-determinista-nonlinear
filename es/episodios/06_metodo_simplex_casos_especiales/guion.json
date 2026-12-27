@@ -1,0 +1,147 @@
+{
+  "episodio": 6,
+  "slug": "06_metodo_simplex_casos_especiales",
+  "titulo": "Óptimos alternativos, problemas no acotados y software moderno",
+  "subtitulo": "Episodio 06 · Tema 3 (parte 2) con George Dantzig",
+  "invitado": "George Dantzig",
+  "descripcion_corta": "Episodio dedicado al Tema 3, parte 2: soluciones óptimas alternativas, problemas no acotados y diagnóstico con SciPy, Pyomo con HiGHS y Google OR-Tools junto a George Dantzig.",
+  "etiquetas": [
+    "óptimos alternativos",
+    "problema no acotado",
+    "método simplex",
+    "George Dantzig",
+    "SciPy",
+    "Pyomo",
+    "Google OR-Tools",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cuando el simplex devuelve más de una sorpresa"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "George Dantzig explica las alertas del tablero simplex"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Soluciones óptimas alternativas en la arista"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Problemas no acotados y diagnóstico en software"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Dantzig y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio seis de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y en esta segunda visita de George Dantzig completamos el Tema tres analizando tres realidades clave: soluciones óptimas alternativas, problemas no acotados y software moderno."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "Cuando resolvemos nuestro primer problema lineal suele dar la impresión de que siempre existe un único vértice ganador. Pero en modelos reales aparecen empates exactos y, peor aún, errores de formulación donde el objetivo crece sin límite."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Además, en producción los solucionadores no siempre explican en lenguaje humano por qué se detuvieron. Hoy aprenderemos a leer el diagnóstico exacto en SciPy, Pyomo con HiGHS y Google OR-Tools."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Dantzig, cuando usted revisaba un tablero simplex óptimo o una columna que no permitía elegir variable de salida, ¿qué señales buscaba primero?"
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_2",
+      "hablante": "george_dantzig",
+      "lamina": "lamina_03",
+      "texto": "Son dos señales inconfundibles, Doctora Guber. Si el tablero ya es óptimo y una variable no básica tiene costo reducido exactamente igual a cero, existe un vértice vecino con el mismo valor objetivo. Y si queremos hacer entrar una variable con potencial de mejora pero toda su columna es menor o igual que cero, podemos aumentarla indefinidamente: el problema es no acotado."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Veámoslo en nuestro Escenario A: maximizar cuarenta equis uno más veinte equis dos con las mismas restricciones del episodio pasado, dos equis uno más equis dos menor o igual que ochenta y equis uno más dos equis dos menor o igual que cien."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Como el vector de costos es paralelo al gradiente de la primera restricción, tanto el vértice cuarenta coma cero como el vértice veinte coma cuarenta entregan exactamente mil seiscientos. Y cualquier combinación convexa entre ambos puntos también es óptima."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "En la práctica eso es una gran noticia: significa flexibilidad operativa. Si dos planes empatan en ganancia en mil seiscientos dólares, la organización puede elegir aquel con menor riesgo, mejor ergonomía o menor impacto ambiental sin perder un centavo."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Ahora miremos el Escenario B: maximizar tres equis uno más dos equis dos sujeto a menos equis uno más equis dos menor o igual que cuatro, y equis uno menos dos equis dos menor o igual que dos. A simple vista parece inocente, pero olvidamos poner una cota superior."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Si seguimos el rayo equis uno igual a te y equis dos igual a te para cualquier te mayor o igual que dos, ambas restricciones se cumplen siempre y la función objetivo vale cinco por te, que tiende a infinito."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Al correr SciPy con HiGHS recibimos success igual a False y status igual a tres, indicando problema no acotado. Y en Google OR-Tools el estado devuelto coincide exactamente con UNBOUNDED. Eso nunca significa dinero infinito en la vida real: significa que nos faltó modelar una restricción."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_4",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_08",
+      "texto": "Y recordemos el subtema tres punto nueve sobre software: hoy contamos con tres estilos complementarios que usan algoritmos simplex revisado y de puntos interiores por debajo. SciPy ofrece ligereza matricial; Pyomo aporta legibilidad algebraica; y Google OR-Tools integra utilidades industriales listas para producción."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_5",
+      "hablante": "george_dantzig",
+      "lamina": "lamina_09",
+      "texto": "Antes teníamos que descubrir una restricción olvidada después de llenar tres pizarrones de cálculos. Que HiGHS y OR-Tools levanten la bandera en menos de un milisegundo ahorra mucho tiempo, siempre que el modelador sepa interpretar el mensaje."
+    },
+    {
+      "id": 14,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio seis en Google Colab pueden comprobar los códigos de estado de SciPy, Pyomo y Google OR-Tools y resolver dos ejercicios cortos con solución: acotar el Escenario B y romper el empate del Escenario A."
+    },
+    {
+      "id": 15,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias por estas dos visitas, Profesor Dantzig. En el Episodio siete recibiremos a Abraham Charnes para enfrentar el problema contrario: cuando no existe ninguna solución factible. Hasta pronto."
+    }
+  ]
+}

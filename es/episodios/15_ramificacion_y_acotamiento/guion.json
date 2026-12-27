@@ -1,0 +1,119 @@
+{
+  "episodio": 15,
+  "slug": "15_ramificacion_y_acotamiento",
+  "titulo": "Ramificación y acotamiento: cómo exploran los solucionadores el árbol discreto",
+  "subtitulo": "Episodio 15 · Tema 9 (parte 2) con Ailsa Land",
+  "invitado": "Ailsa Land",
+  "descripcion_corta": "Episodio dedicado al Tema 9, parte 2: ramificación y acotamiento en programación entera mixta, brecha de relajación lineal y localización de centros de acopio junto a Ailsa Land.",
+  "etiquetas": [
+    "ramificación y acotamiento",
+    "branch and bound",
+    "Ailsa Land",
+    "programación entera mixta",
+    "SciPy",
+    "Pyomo",
+    "Google OR-Tools",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cómo evitar probar millones de combinaciones"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Ailsa Land sobre el algoritmo de 1960"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Localización de centros y brecha de relajación lineal"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Árbol de decisión y solución entera mixta en Python"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Ailsa Land y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio quince de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy recibimos a una figura histórica fundamental para cerrar el Tema nueve: Ailsa Land, cocreadora del método de ramificación y acotamiento junto a Alison Doig en mil novecientos sesenta."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "Qué alegría recibirla, Profesora Land. Cuando tenemos decenas de variables binarias, la enumeración exhaustiva se vuelve imposible por explosión exponencial. ¿Cómo logramos garantizar el óptimo global sin revisar todas las ramas?"
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "ailsa_land",
+      "lamina": "lamina_02",
+      "texto": "Muchas gracias, Doctora Guber y Valeria. Cuando Alison Doig y yo publicamos nuestro método en mil novecientos sesenta, la clave fue usar la relajación lineal continua como una brújula: en minimización, su valor es siempre una cota inferior válida."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "ailsa_land",
+      "lamina": "lamina_03",
+      "texto": "Si una variable binaria sale fraccionaria, dividimos el problema en dos ramas: una con ye igual a cero y otra con ye igual a uno. Y si la cota inferior de cualquier rama ya es peor que la mejor solución entera encontrada, podamos toda esa rama sin perder jamás el óptimo."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_04",
+      "texto": "Apliquémoslo a la localización de tres centros de acopio con costos fijos de ciento veinte, cien y ciento diez dólares, y capacidades de setenta, sesenta y cincuenta toneladas para cubrir demandas de cuarenta, treinta y cinco y veinticinco."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_05",
+      "texto": "En el nodo raíz resolvemos la relajación lineal continua: abre fracciones imposibles en la realidad, cero punto quinientos setenta y uno, cero punto quinientos ochenta y tres y cero punto cinco, con un costo irrealmente bajo de quinientos cincuenta y seis punto noventa dólares."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Esa diferencia respecto al óptimo entero real refleja la brecha de relajación lineal. Al ramificar en ye cero igual a cero y ye cero igual a uno, el solucionador descarta la rama cara y encuentra la decisión óptima."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "SciPy milp, Pyomo con HiGHS y Google OR-Tools coinciden exactamente: abrimos los centros uno y dos, dejamos cerrado el centro cero, y el costo mínimo real es seiscientos cuarenta dólares. La brecha frente al nodo raíz fue de doce punto noventa y ocho por ciento."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_5",
+      "hablante": "ailsa_land",
+      "lamina": "lamina_08",
+      "texto": "En mil novecientos sesenta resolvíamos esas ramificaciones con tarjetas perforadas y mucha disciplina. Ver cómo la poda por cotas sigue siendo el corazón de HiGHS y CBC sesenta y seis años después es profundamente emocionante."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "En el cuaderno del Episodio quince en Google Colab pueden inspeccionar el nodo raíz, las ramas ye cero igual a cero y uno, y dos ejercicios cortos con solución sobre costos fijos."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias, Profesora Land. Nos preparamos para el Episodio dieciséis, el cierre integrador de toda nuestra temporada. Hasta pronto."
+    }
+  ]
+}

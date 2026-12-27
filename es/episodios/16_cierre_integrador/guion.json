@@ -1,0 +1,112 @@
+{
+  "episodio": 16,
+  "slug": "16_cierre_integrador",
+  "titulo": "Del problema abierto al modelo correcto: cierre integrador",
+  "subtitulo": "Episodio 16 · Cierre de temporada",
+  "descripcion_corta": "Gran cierre integrador de Optimización determinista al oído: cómo elegir entre programación lineal, redes y programación entera sobre una cadena de suministro híbrida con tres escenarios en SciPy, Pyomo, Google OR-Tools y NetworkX.",
+  "etiquetas": [
+    "optimización determinista",
+    "cadena de suministro",
+    "programación entera mixta",
+    "análisis por escenarios",
+    "SciPy",
+    "Pyomo",
+    "Google OR-Tools",
+    "NetworkX",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cómo reconocer la estructura de un problema nuevo"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Repaso de los nueve temas y nuestros invitados históricos"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Diseño de la cadena híbrida (binarias más flujo en red)"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Tres escenarios de demanda verificados en Python"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Despedida de temporada y siguientes pasos"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio dieciséis, el cierre integrador de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy reunimos todo lo aprendido junto a Valeria y Mateo para responder una pregunta definitiva: ante un problema real sin etiqueta, ¿qué modelo elegimos?"
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_02",
+      "texto": "Mi lista de verificación matemática empieza siempre por dos preguntas: ¿hay decisiones indivisibles de sí o no?, y ¿la estructura es un grafo con conservación de flujo? Si todo es continuo, vamos con programación lineal; si hay redes puras, aprovechamos la unimodularidad total; si aparecen costos fijos o lógica booleana, entramos a programación entera mixta."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "En este viaje escuchamos a Joseph Fourier en desigualdades, George Stigler y Leonid Kantorovich en modelación, George Dantzig en simplex, Abraham Charnes en infactibilidad, Tjalling Koopmans en sensibilidad, John von Neumann en dualidad, Frank Hitchcock y Harold Kuhn en transporte y asignación, Edsger Dijkstra, Lester Ford y Delbert Fulkerson en redes, y Egon Balas y Ailsa Land en programación entera."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_04",
+      "texto": "Para probar todas las piezas juntas diseñamos una cadena de suministro híbrida: tres plantas candidatas con costos fijos de ciento cincuenta, ciento cuarenta y ciento treinta dólares, y capacidad de sesenta y cinco unidades cada una, abasteciendo cuatro regiones con demanda base de treinta, veinticinco, veinte y veinticinco."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "Aquí conviven tres bloques de toda la temporada: variables binarias para abrir o cerrar plantas, flujos continuos en una red bipartita para satisfacer la demanda, y restricciones vinculantes que acoplan el flujo con la apertura."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "En lugar de entregar un solo número, evaluamos tres escenarios de demanda: escenario bajo al ochenta y cinco por ciento, escenario base al cien por ciento y escenario alto al ciento veinticinco por ciento, usando SciPy milp, Pyomo con HiGHS, Google OR-Tools y NetworkX."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Los tres motores coinciden plenamente. En los tres escenarios la mejor decisión estructural es abrir las plantas uno y dos y mantener cerrada la planta cero: el costo total resulta quinientos noventa y siete punto veinticinco dólares en demanda baja, seiscientos cincuenta y cinco en demanda base y setecientos cincuenta y ocho punto setenta y cinco en demanda alta."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_08",
+      "texto": "Y ese hallazgo es muy robusto para tomar decisiones: aunque la demanda fluctúe entre ochenta y cinco y ciento veinticinco unidades, el diseño de la red no cambia. Si en cambio superara ciento treinta unidades, dos plantas ya no alcanzarían y habría que abrir la tercera."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "En el cuaderno del Episodio dieciséis en Google Colab tienen el modelo integrador completo y dos ejercicios finales con solución, incluyendo el escenario extremo al ciento cuarenta por ciento."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Gracias por acompañarnos a lo largo de estos dieciséis episodios de Optimización determinista al oído en NonLinear Academy. Recuerden siempre: formulen con rigor matemático, validen con código reproducible y lean los resultados con sentido crítico. Hasta la próxima temporada."
+    }
+  ]
+}

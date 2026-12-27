@@ -1,0 +1,125 @@
+{
+  "episodio": 8,
+  "slug": "08_analisis_de_sensibilidad",
+  "titulo": "Análisis de sensibilidad: costos reducidos, rangos y precios sombra",
+  "subtitulo": "Episodio 08 · Tema 5 con Tjalling Koopmans",
+  "invitado": "Tjalling Koopmans",
+  "descripcion_corta": "Episodio dedicado al Tema 5 completo: rangos en coeficientes objetivo y lado derecho, costos reducidos, precios sombra y signos duales junto a Tjalling Koopmans en SciPy y Pyomo.",
+  "etiquetas": [
+    "análisis de sensibilidad",
+    "precios sombra",
+    "costos reducidos",
+    "Tjalling Koopmans",
+    "SciPy",
+    "Pyomo",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cuánto vale una unidad extra de capacidad"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Tjalling Koopmans sobre precios sombra"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Rangos, costos reducidos y signos duales"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Extracción de marginales en SciPy y Pyomo"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Koopmans y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio ocho de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy recorremos el Tema cinco sobre análisis de sensibilidad junto al premio Nobel de economía Tjalling Koopmans."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Cuando entregamos un plan óptimo, la primera pregunta de quien dirige la operación casi nunca es sobre equis uno o equis dos, sino: ¿qué pasa si suben los precios o si amplío la capacidad de la red?"
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Koopmans, bienvenido. Usted demostró que todo plan eficiente de asignación de recursos lleva asociados precios implícitos internos. ¿Cómo explicaría el concepto de precio sombra en una micro-red eléctrica?"
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "tjalling_koopmans",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. El precio sombra mide exactamente cuánto mejora la función objetivo cuando relajamos en una unidad una restricción de recurso, manteniendo la misma base óptima. Es la guía más clara para decidir dónde invertir."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Y ese análisis tiene dos familias de preguntas: los rangos en los coeficientes de la función objetivo mantienen fijo el vértice óptimo, mientras que los rangos en el lado derecho mantienen fija la base y nos dicen hasta dónde sigue valiendo el mismo precio sombra."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_05",
+      "texto": "También hay dos reglas de signo fundamentales: una restricción con holgura positiva siempre tiene precio sombra igual a cero, y en maximización, relajar una restricción de menor o igual que nunca puede empeorar el óptimo, así que su precio sombra es mayor o igual que cero."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Veámoslo en nuestra micro-red: maximizar treinta equis uno más cincuenta equis dos sujeto a equis uno menor o igual que cuarenta, dos equis dos menor o igual que ciento veinte, y tres equis uno más dos equis dos menor o igual que ciento ochenta. SciPy devuelve equis uno igual a veinte, equis dos igual a sesenta y ganancia tres mil seiscientos."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Mucho ojo con el signo en SciPy: como minimizamos menos zeta, ineqlin punto marginals entrega cero, menos quince y menos diez. Al pasar a maximización, los precios sombra reales son cero para la Planta uno, quince dólares para la Planta dos y diez dólares para la red compartida, idénticos al sufijo dual de Pyomo."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_08",
+      "texto": "Y si ampliamos la red compartida de ciento ochenta a ciento noventa, diez unidades extra, la ganancia sube exactamente cien dólares hasta tres mil setecientos: diez por diez igual a cien."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "tjalling_koopmans",
+      "lamina": "lamina_09",
+      "texto": "Qué extraordinaria claridad. Un precio sombra le dice al ingeniero en un instante que invertir en ampliar la Planta uno no rinde nada hoy porque tiene veinte unidades ociosas, mientras que cada unidad adicional de la Planta dos vale quince dólares."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio ocho en Google Colab tienen el código con SciPy y sufijos duales en Pyomo, más dos ejercicios cortos con solución sobre el precio sombra de la Planta dos y el rango del coeficiente de equis uno."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias, Profesor Koopmans. En el Episodio nueve recibiremos a John von Neumann para descubrir la simetría profunda detrás de estos precios sombra: la dualidad. Hasta pronto."
+    }
+  ]
+}

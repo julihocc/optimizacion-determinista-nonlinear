@@ -1,0 +1,126 @@
+{
+  "episodio": 14,
+  "slug": "14_programacion_entera_planos_cortantes",
+  "titulo": "Programación entera: variables binarias, restricciones lógicas y planos cortantes",
+  "subtitulo": "Episodio 14 · Tema 9 (parte 1) con Egon Balas",
+  "invitado": "Egon Balas",
+  "descripcion_corta": "Episodio dedicado al Tema 9, parte 1: formulación entera y binaria, restricciones lógicas y método de planos cortantes junto a Egon Balas en SciPy, Pyomo y Google OR-Tools.",
+  "etiquetas": [
+    "programación entera",
+    "variables binarias",
+    "planos cortantes",
+    "Egon Balas",
+    "SciPy",
+    "Pyomo",
+    "Google OR-Tools",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: cuando no tiene sentido construir medio hospital"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Egon Balas sobre cortes y decisiones binarias"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Formulación binaria con dependencias lógicas"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Relajación lineal frente a planos cortantes en Python"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Balas y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio catorce de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy entramos al Tema nueve sobre programación entera junto a un gigante del área: Egon Balas."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_02",
+      "texto": "Hasta ahora las variables podían tomar cualquier valor real continuo, pero en decisiones reales muchas cosas son de todo o nada: se construye un puente o no se construye; no existe cero punto cuatro hospitales."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Balas, bienvenido. Sus aportes en programación entera, algoritmos aditivos y planos cortantes transformaron la optimización moderna. ¿Por qué simplemente redondear la solución continua no funciona?"
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "egon_balas",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. Redondear al entero más cercano puede violar restricciones o alejarse muchísimo del óptimo verdadero. La idea de los planos cortantes es agregar desigualdades válidas que eliminen los vértices fraccionarios sin recortar jamás un solo punto entero factible."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_04",
+      "texto": "En nuestro Caso A tenemos cinco proyectos de infraestructura con beneficios de catorce, doce, nueve, once y siete, costos de cinco, cuatro, cuatro, cinco y tres, y presupuesto máximo de doce. Además, el proyecto uno depende del proyecto cero: equis uno menor o igual que equis cero."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "mateo",
+      "lamina": "lamina_05",
+      "texto": "Usamos SciPy milp, Pyomo con HiGHS y Google OR-Tools con CBC. Los tres coinciden en aprobar los proyectos cero, uno y cuatro, agotando el presupuesto de doce y logrando un beneficio máximo exacto de treinta y tres."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_06",
+      "texto": "Ahora miremos el Caso B para ver los planos cortantes en acción en dos dimensiones: maximizar cinco equis uno más cuatro equis dos, sujeto a equis uno más equis dos menor o igual que cinco punto cinco, y nueve equis uno más cinco equis dos menor o igual que cuarenta."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "valeria",
+      "lamina": "lamina_07",
+      "texto": "La relajación lineal continua aterriza en el vértice fraccionario tres punto ciento veinticinco coma dos punto trescientos setenta y cinco, con valor veinticinco punto ciento veinticinco. Como equis uno y equis dos deben ser enteros, su suma jamás puede ser cinco punto cinco: agregamos el corte válido equis uno más equis dos menor o igual que cinco."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Ese corte elimina el vértice fraccionario y acerca el poliedro a los puntos enteros. El óptimo entero exacto calculado con SciPy milp es tres coma dos, con valor veintitrés."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "egon_balas",
+      "lamina": "lamina_08",
+      "texto": "Los cortes modernos de Gomory y de cobertura hacen exactamente eso a gran escala: esculpen el poliedro hasta que los vértices coinciden con decisiones enteras reales."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "En el cuaderno del Episodio catorce en Google Colab tienen ambos casos resueltos en SciPy, Pyomo y Google OR-Tools, más dos ejercicios cortos con solución."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias, Profesor Balas. En el Episodio quince recibiremos a Ailsa Land para descubrir el segundo pilar de la programación entera: ramificación y acotamiento. Hasta pronto."
+    }
+  ]
+}

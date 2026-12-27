@@ -1,0 +1,118 @@
+{
+  "episodio": 12,
+  "slug": "12_redes_y_camino_mas_corto",
+  "titulo": "Redes y camino más corto: del grafo al algoritmo",
+  "subtitulo": "Episodio 12 · Tema 8 (parte 1) con Edsger Dijkstra",
+  "invitado": "Edsger Dijkstra",
+  "descripcion_corta": "Episodio dedicado al Tema 8, parte 1: definiciones básicas de grafos y redes y problemas de camino más corto junto a Edsger Dijkstra con NetworkX, SciPy y Pyomo.",
+  "etiquetas": [
+    "camino más corto",
+    "Dijkstra",
+    "grafos y redes",
+    "NetworkX",
+    "SciPy",
+    "Pyomo",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: guiar una ambulancia por la ciudad"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con Edsger Dijkstra (1959)"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Grafos, matriz de incidencia y equivalencia lineal"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "NetworkX, SciPy y Pyomo sobre una red de siete nodos"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de Dijkstra y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio doce de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy inauguramos el Tema ocho sobre modelación en redes junto a un pionero imprescindible de las ciencias de la computación: Edsger Dijkstra."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "mateo",
+      "lamina": "lamina_02",
+      "texto": "Nuestro problema dirige un vehículo de emergencia desde el nodo cero hasta el hospital en el nodo seis a través de una red vial dirigida de siete nodos y once arcos con distintos tiempos de viaje."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_03",
+      "texto": "Profesor Dijkstra, bienvenido. Es famosa la historia de que usted diseñó su célebre algoritmo de camino más corto en veinte minutos mientras tomaba un café en Ámsterdam en mil novecientos cincuenta y seis. ¿Cuál es la regla central que lo hace funcionar?"
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "edsger_dijkstra",
+      "lamina": "lamina_03",
+      "texto": "Muchas gracias, Doctora Guber. Cuando todos los pesos de las aristas son no negativos, el nodo no visitado con menor distancia acumulada desde el origen ya posee su distancia definitiva: ningún rodeo por nodos más lejanos puede acortarla. Solo relajamos sus aristas salientes y repetimos."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Y recordemos el subtema ocho punto uno: una red es un grafo formado por nodos, arcos dirigidos o no dirigidos y pesos asociados. Además, podemos traducir el camino más corto a programación lineal enviando una unidad de flujo desde el nodo cero hasta el nodo seis mediante la matriz de incidencia nodo-arco."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "En cada nodo intermedio la conservación de flujo exige que lo que sale menos lo que entra valga cero; en el origen vale más uno y en el destino vale menos uno. Como la matriz de incidencia es totalmente unimodular, la relajación lineal entrega exactamente un camino con valores cero y uno."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Lo ejecutamos en Python con NetworkX usando dijkstra path y dijkstra path length. La ruta óptima pasa por los nodos cero, uno, tres, cuatro, cinco y seis, con un tiempo total exacto de dieciséis minutos."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "Verificamos el mismo problema como modelo lineal en SciPy y en Pyomo con HiGHS: ambos seleccionan exactamente los mismos cinco arcos y devuelven dieciséis minutos."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_5",
+      "hablante": "edsger_dijkstra",
+      "lamina": "lamina_08",
+      "texto": "La simplicidad es el requisito previo para la confiabilidad. Solo recuerden una advertencia fundamental: si existen arcos con pesos negativos, mi hipótesis voraz ya no se sostiene y se requieren otros algoritmos."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_09",
+      "texto": "En el cuaderno del Episodio doce en Google Colab tienen el grafo en NetworkX, la matriz de incidencia en SciPy y Pyomo, y dos ejercicios cortos con solución sobre congestión vial y distancias desde el origen."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchas gracias, Profesor Dijkstra. En el Episodio trece recibiremos a Lester Ford y Delbert Fulkerson para estudiar flujo máximo, corte mínimo y flujo de costo mínimo. Hasta pronto."
+    }
+  ]
+}

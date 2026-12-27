@@ -1,0 +1,21 @@
+# Entornos y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Medios pesados y paquetes audiovisuales (se almacenan en E:\Grabaciones\NonLinear Academy\optimizacion-determinista\)
+*.mp4
+*.mp3
+*.wav
+*.srt
+
+# Artefactos de compilación y empaquetado
+dist/
+build/
+*.egg-info/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

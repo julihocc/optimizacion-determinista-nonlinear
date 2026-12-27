@@ -1,0 +1,132 @@
+{
+  "episodio": 9,
+  "slug": "09_dualidad_y_simplex_dual",
+  "titulo": "Dualidad, holgura complementaria y el algoritmo simplex dual",
+  "subtitulo": "Episodio 09 · Tema 6 con John von Neumann",
+  "invitado": "John von Neumann",
+  "descripcion_corta": "Episodio dedicado al Tema 6 completo: definición e interpretación económica del problema dual, teoremas de dualidad débil y fuerte, holgura complementaria y algoritmo simplex dual junto a John von Neumann.",
+  "etiquetas": [
+    "dualidad",
+    "holgura complementaria",
+    "simplex dual",
+    "John von Neumann",
+    "SciPy",
+    "Pyomo",
+    "NonLinear Academy"
+  ],
+  "bloques": [
+    {
+      "id": "bloque_1",
+      "titulo": "Gancho: todo problema lineal tiene un espejo"
+    },
+    {
+      "id": "bloque_2",
+      "titulo": "Entrevista con John von Neumann sobre el teorema de dualidad"
+    },
+    {
+      "id": "bloque_3",
+      "titulo": "Formulación del dual e interpretación económica"
+    },
+    {
+      "id": "bloque_4",
+      "titulo": "Dualidad fuerte, holgura complementaria y simplex dual en Python"
+    },
+    {
+      "id": "bloque_5",
+      "titulo": "Cierre de von Neumann y ejercicios en Google Colab"
+    }
+  ],
+  "parlamentos": [
+    {
+      "id": 1,
+      "bloque": "bloque_1",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_01",
+      "texto": "Bienvenidos al Episodio nueve de Optimización determinista al oído en NonLinear Academy. Soy la Doctora Rebeca Guber, y hoy cerramos la primera mitad del curso con el Tema seis sobre dualidad junto a una de las mentes matemáticas más extraordinarias del siglo veinte: John von Neumann."
+    },
+    {
+      "id": 2,
+      "bloque": "bloque_1",
+      "hablante": "valeria",
+      "lamina": "lamina_01",
+      "texto": "A veces los teoremas más profundos de la matemática son simetrías ocultas. Hoy veremos que cada problema lineal de maximización contiene un problema espejo de minimización que certifica su optimalidad."
+    },
+    {
+      "id": 3,
+      "bloque": "bloque_2",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_02",
+      "texto": "Profesor von Neumann, bienvenido. Cuenta la historia que cuando George Dantzig le explicó el problema lineal en mil novecientos cuarenta y siete, usted conectó de inmediato la programación lineal con su teorema minimax de teoría de juegos y enunció la dualidad."
+    },
+    {
+      "id": 4,
+      "bloque": "bloque_2",
+      "hablante": "john_von_neumann",
+      "lamina": "lamina_02",
+      "texto": "Así ocurrió, Doctora Guber. Desde la perspectiva de dos jugadores o dos lados de un mercado, un planificador busca maximizar el valor de su producción usando recursos finitos, mientras un tasador busca asignar precios mínimos a esos recursos sin subvalorar ningún producto."
+    },
+    {
+      "id": 5,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_03",
+      "texto": "Veámoslo en una cooperativa logística. El primal maximiza cinco equis uno más cuatro equis dos, sujeto a dos equis uno más equis dos menor o igual que cien horas de camión, y equis uno más dos equis dos menor o igual que ochenta unidades de almacén."
+    },
+    {
+      "id": 6,
+      "bloque": "bloque_3",
+      "hablante": "valeria",
+      "lamina": "lamina_04",
+      "texto": "Al transponer la matriz A e intercambiar costos y lados derechos, nace el dual: minimizar cien ye uno más ochenta ye dos, sujeto a dos ye uno más ye dos mayor o igual que cinco, y ye uno más dos ye dos mayor o igual que cuatro, con ye uno y ye dos mayores o iguales que cero."
+    },
+    {
+      "id": 7,
+      "bloque": "bloque_3",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_05",
+      "texto": "Aquí aparecen los dos teoremas esenciales. La dualidad débil asegura que cualquier solución factible del primal da un valor menor o igual que cualquier solución factible del dual. La dualidad fuerte va más allá: cuando ambos son factibles, sus óptimos coinciden exactamente."
+    },
+    {
+      "id": 8,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_06",
+      "texto": "Comprobamos ambos modelos por separado en SciPy y Pyomo con HiGHS. El primal entrega equis uno igual a cuarenta, equis dos igual a veinte y valor doscientos ochenta. El dual entrega ye uno igual a dos, ye dos igual a uno y exactamente el mismo valor: doscientos ochenta."
+    },
+    {
+      "id": 9,
+      "bloque": "bloque_4",
+      "hablante": "mateo",
+      "lamina": "lamina_07",
+      "texto": "También verificamos en Python las condiciones de holgura complementaria: los productos ye sub i por la holgura primal de cada restricción y equis sub j por el excedente dual valen todos exactamente cero."
+    },
+    {
+      "id": 10,
+      "bloque": "bloque_4",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_08",
+      "texto": "Y eso da paso al algoritmo simplex dual. Si agregamos una nueva restricción equis uno más equis dos menor o igual que cuarenta y cinco, el óptimo previo cuarenta coma veinte deja de ser factible en el primal, pero los costos reducidos siguen siendo óptimos. El simplex dual reoptimiza rápido y aterriza en cuarenta y cinco coma cero con valor doscientos veinticinco."
+    },
+    {
+      "id": 11,
+      "bloque": "bloque_5",
+      "hablante": "john_von_neumann",
+      "lamina": "lamina_09",
+      "texto": "Una sola igualdad, z estrella igual a w estrella, basta como certificado irrefutable de que el cálculo terminó. Es una de las pruebas más elegantes de toda la matemática aplicada."
+    },
+    {
+      "id": 12,
+      "bloque": "bloque_5",
+      "hablante": "mateo",
+      "lamina": "lamina_10",
+      "texto": "En el cuaderno del Episodio nueve en Google Colab pueden experimentar con dualidad débil, holgura complementaria y una restricción de corte adicional en SciPy y Pyomo."
+    },
+    {
+      "id": 13,
+      "bloque": "bloque_5",
+      "hablante": "rebeca_guber",
+      "lamina": "lamina_10",
+      "texto": "Muchísimas gracias, Profesor von Neumann. En el Episodio diez arrancamos la segunda mitad del curso con Frank Lauren Hitchcock y los modelos de transporte. Hasta pronto."
+    }
+  ]
+}
